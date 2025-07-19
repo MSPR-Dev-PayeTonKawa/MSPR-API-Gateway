@@ -22,7 +22,7 @@ public class RoutesConfiguration {
                         .uri(clientUrl))
                 .route("product-service", r -> r.path("/product/**")
                         .uri(productUrl))
-                .route("order-service", r -> r.path("/order/**")
+                .route("order-service", r -> r.path("/order/**", "/order-detail/**")
                         .uri(orderUrl))
                 .build();
     }
