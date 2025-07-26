@@ -15,14 +15,12 @@ import java.util.List;
 @Configuration
 public class SecurityConfig {
     @Bean
-    public SecurityWebFilterChain filterChain(ServerHttpSecurity http, FirebaseAuthenticationFilter firebaseFilter) throws Exception {
+    public SecurityWebFilterChain filterChain(ServerHttpSecurity http, FirebaseAuthenticationFilter firebaseFilter) {
         return http
-                .csrf().disable()
-                .cors().and()
-                .authorizeExchange()
-                .pathMatchers("/public/**").permitAll()
-                .anyExchange().authenticated()
-                .and()
+                .cors(cors -> {})
+                .authorizeExchange(authz -> authz
+                        .anyExchange().authenticated()
+                )
                 .addFilterAt(firebaseFilter, SecurityWebFiltersOrder.AUTHENTICATION)
                 .build();
     }
